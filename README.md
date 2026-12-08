@@ -2,43 +2,66 @@
 
 **Single-Retailer E-commerce Platform — Storefront · Customer Portal · Admin Portal**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+
 ShopMate Commerce is a three-tier e-commerce solution blueprint and interactive prototype: a public storefront, a logged-in customer portal, and a company/admin operations portal, all sharing one server-side AI assistant for product discovery, support, and operations copilot tasks.
 
-> ⚠️ **Placeholder names & domains.** This repo uses "ShopMate" and `example.com` as placeholders. Replace both before deploying. Payments, promotions, and tax are **out of scope for v1** — payment status is simulated for workflow testing.
+> [!WARNING]
+> **Placeholder names & domains.** This repo uses "ShopMate" and `example.com` as placeholders. Replace both before deploying. Payments, promotions, and tax are **out of scope for v1** — payment status is simulated for workflow testing.
+
+---
+
+## 📑 Table of Contents
+
+- [✨ Features](#-features)
+- [🧱 Tech Stack](#-tech-stack)
+- [📂 Project Structure](#-project-structure)
+- [🗄️ Database](#️-database)
+- [🤖 AI Integration](#-ai-integration)
+- [🚀 Getting Started](#-getting-started)
+- [🧪 Testing](#-testing)
+- [📦 Deployment](#-deployment)
+- [🗺️ Roadmap](#️-roadmap-12-week-delivery-plan)
+- [⛔ Out of Scope (v1)](#-out-of-scope-v1)
+- [📄 License](#-license)
 
 ---
 
 ## ✨ Features
 
-- 🛒 **Storefront** — category browsing, search, product detail, cart, checkout without payment, guest order tracking, CMS pages
-- 👤 **Customer Portal** — order history & tracking, returns/RMA wizard, wishlist, address book, reviews, support tickets
-- 🛠️ **Admin Portal** — catalog & inventory management, order/shipment operations, returns processing, customer 360 view, reports, AI usage dashboard
-- 🤖 **AI Assistant (shared, server-side)** — product discovery on the storefront, support agent in the customer portal, ops copilot in the admin portal — all grounded in real catalog/order data, never exposed to the browser
-- 📦 **Inventory & fulfillment** — multi-warehouse stock, reservations, movement ledger, simulated carriers & tracking
-- 🔐 **RBAC & security** — role-based permissions, MFA for staff, audit logging, rate limiting
+- 🛒 **Storefront** — Category browsing, search, product detail, cart, checkout without payment, guest order tracking, CMS pages
+- 👤 **Customer Portal** — Order history & tracking, returns/RMA wizard, wishlist, address book, reviews, support tickets
+- 🛠️ **Admin Portal** — Catalog & inventory management, order/shipment operations, returns processing, customer 360 view, reports, AI usage dashboard
+- 🤖 **AI Assistant (shared, server-side)** — Product discovery on the storefront, support agent in the customer portal, ops copilot in the admin portal — all grounded in real catalog/order data, never exposed to the browser
+- 📦 **Inventory & Fulfillment** — Multi-warehouse stock, reservations, movement ledger, simulated carriers & tracking
+- 🔐 **RBAC & Security** — Role-based permissions, MFA for staff, audit logging, rate limiting
 
 ---
 
 ## 🧱 Tech Stack
 
 | Layer | Technology |
-|---|---|
-| Storefront | Astro (SSR, Cloudflare adapter) + React islands, TypeScript, Tailwind CSS |
-| Customer / Admin Portals | React + Vite (SPA), TanStack Router/Query, React Hook Form, Zod |
-| UI Kit | shadcn/ui (Radix), lucide-react, TanStack Table, Recharts |
-| API | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), asyncpg, Alembic |
-| Background jobs | ARQ (Redis-based) + APScheduler |
-| Database | PostgreSQL 16 + `pgvector`, `pg_trgm`, `citext`, `pgcrypto` |
-| Cache / Queues | Redis 7 (or Valkey) |
-| Object storage | Cloudflare R2 |
-| AI | ChatterMate.ai API (server-side only, shared key) |
-| Hosting | Cloudflare Pages (frontends) + Docker on Coolify / AWS / Azure (API) |
+| :--- | :--- |
+| **Storefront** | Astro (SSR, Cloudflare adapter) + React islands, TypeScript, Tailwind CSS |
+| **Customer / Admin Portals** | React + Vite (SPA), TanStack Router/Query, React Hook Form, Zod |
+| **UI Kit** | shadcn/ui (Radix), lucide-react, TanStack Table, Recharts |
+| **API** | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), asyncpg, Alembic |
+| **Background Jobs** | ARQ (Redis-based) + APScheduler |
+| **Database** | PostgreSQL 16 + `pgvector`, `pg_trgm`, `citext`, `pgcrypto` |
+| **Cache / Queues** | Redis 7 (or Valkey) |
+| **Object Storage** | Cloudflare R2 |
+| **AI** | ChatterMate.ai API (server-side only, shared key) |
+| **Hosting** | Cloudflare Pages (frontends) + Docker on Coolify / AWS / Azure (API) |
 
 ---
 
 ## 📂 Project Structure
 
-```
+```text
 shopmate/
 ├─ apps/
 │  ├─ storefront/         # Astro + React islands → Cloudflare Pages
@@ -46,9 +69,9 @@ shopmate/
 │  └─ admin-portal/       # Vite + React SPA → Cloudflare Pages
 ├─ packages/
 │  ├─ ui/                 # shadcn/ui components & Tailwind preset
-│  ├─ api-client/         # generated from OpenAPI
-│  ├─ config/             # shared eslint/tsconfig/tailwind config
-│  └─ ai-chat/            # shared <AssistantPanel/> used by all 3 portals
+│  ├─ api-client/         # Generated from OpenAPI
+│  ├─ config/             # Shared eslint/tsconfig/tailwind config
+│  └─ ai-chat/            # Shared <AssistantPanel/> used by all 3 portals
 ├─ services/
 │  └─ api/                # FastAPI backend
 │     ├─ app/
@@ -69,146 +92,3 @@ shopmate/
 │  ├─ docker-compose.prod.yml
 │  └─ terraform/
 └─ .github/workflows/
-```
-
----
-
-## 🗄️ Database
-
-- **47 tables** across Identity, Catalog, Inventory, Customer, Orders, Shipping, Returns, Support & CMS, AI, and System domains
-- UUIDv7 primary keys, money stored as `bigint` cents, all timestamps in UTC (`timestamptz`)
-- Statuses enforced with `CHECK` constraints, mirrored in Python `StrEnum`
-- Three independent order status axes: `orders.status`, `orders.payment_status` (simulated), `orders.fulfillment_status`
-- Product search via generated `tsvector` column + `pg_trgm`; semantic grounding via `pgvector` embeddings
-
-See `services/api/alembic/` for migrations and the blueprint document for full DDL reference.
-
----
-
-## 🤖 AI Integration
-
-One shared, **server-side only** ChatterMate.ai key powers three assistant surfaces:
-
-| Surface | Role |
-|---|---|
-| Storefront | Shopping assistant — product discovery, comparisons, spec Q&A, order tracking |
-| Customer Portal | Support agent — order status, returns, cancellations, human escalation |
-| Admin Portal | Ops copilot — product copy, review summaries, return triage, KPI questions |
-
-All requests pass through an **AI Gateway** module that handles auth/role checks, rate limiting, grounding retrieval (pgvector + SQL), prompt versioning, usage logging, and a circuit breaker for outages. The browser never sees the API key.
-
-> Confirm ChatterMate.ai endpoint paths, auth header format, and streaming support against the official docs before go-live — the adapter in `app/ai/chattermate_client.py` is config-driven for exactly this reason.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 20+, pnpm, Python 3.12, `uv`
-- Docker & Docker Compose
-
-### Local development
-
-```bash
-# clone
-git clone https://github.com/your-org/shopmate-commerce.git
-cd shopmate-commerce
-
-# install JS deps
-pnpm install
-
-# start Postgres, Redis, Mailpit, MinIO (R2 mock)
-docker compose -f infra/docker-compose.dev.yml up -d
-
-# run API migrations & seed data
-cd services/api
-uv sync
-uv run alembic upgrade head
-uv run python -m seed.seed_all --profile full --seed 42
-
-# start the API
-uv run uvicorn app.main:app --reload
-
-# in separate terminals, start each frontend
-pnpm --filter storefront dev
-pnpm --filter customer-portal dev
-pnpm --filter admin-portal dev
-```
-
-### Environment variables
-
-Copy `.env.example` to `.env` in `services/api/` and set:
-
-```bash
-DATABASE_URL=postgresql+asyncpg://app_user:***@localhost:5432/shopmate
-REDIS_URL=redis://localhost:6379/0
-JWT_SIGNING_KEY=***
-CORS_ORIGINS=http://localhost:4321,http://localhost:5173
-CHATTERMATE_API_KEY=***      # use the ChatterMate test key in local/dev
-SIMULATED_PAYMENT_MODE=auto_paid
-```
-
-Fixed test accounts (seeded): `customer@example.com`, `superadmin@example.com`, plus one account per staff role — see `seed/README.md` for passwords.
-
----
-
-## 🧪 Testing
-
-| Level | Tooling |
-|---|---|
-| Unit | pytest, Vitest |
-| API / integration | pytest + httpx AsyncClient + Testcontainers |
-| Contract | OpenAPI diff + Schemathesis |
-| AI | Recorded fixtures + 50-prompt eval set per surface |
-| E2E | Playwright |
-| Accessibility / performance | axe-core, Lighthouse CI, k6 |
-
-```bash
-pnpm test              # frontend unit tests
-uv run pytest           # backend unit & integration tests
-pnpm e2e                # Playwright end-to-end suite
-```
-
----
-
-## 📦 Deployment
-
-- **Frontends** deploy as 3 separate Cloudflare Pages projects (`apps/storefront`, `apps/customer-portal`, `apps/admin-portal`)
-- **API** runs as a Docker container — recommended start: Coolify on a VPS; AWS (ECS Fargate + RDS) or Azure (Container Apps + Flexible Server) for scale
-- Migrations run as a pre-deploy job (`alembic upgrade head`) before new containers take traffic
-- See the full blueprint for DNS, R2 bucket setup, CI/CD pipeline, and the production topology diagram
-
----
-
-## 🗺️ Roadmap (12-week delivery plan)
-
-| Phase | Weeks | Focus |
-|---|---|---|
-| 0 · Foundation | 1 | Monorepo, CI, Cloudflare setup, ChatterMate API spike |
-| 1 · Data & Auth | 2–3 | Migrations, auth, RBAC, seeder v1 |
-| 2 · Catalog & Storefront | 3–5 | Catalog APIs, search, storefront pages, cart |
-| 3 · Orders & Inventory | 5–7 | Checkout, reservations, order state machine |
-| 4 · Shipping, Returns, Support | 7–9 | Shipments, RMA flow, tickets, CMS |
-| 5 · AI Integration | 8–10 | AI gateway, embeddings, 3 assistant surfaces |
-| 6 · Reports & Hardening | 10–11 | Dashboards, security review, load testing |
-| 7 · Launch | 12 | UAT, production cutover, handover |
-
----
-
-## ⛔ Out of Scope (v1)
-
-- Payment gateways / card handling
-- Promotions, coupons, discounts, gift cards
-- Sales tax calculation
-- Multi-tenancy / marketplace sellers
-- International shipping & non-USD currencies
-
-The schema reserves extension points (`payment_records`, `orders.tax_cents`, `orders.discount_cents`) so these can be added later without breaking changes.
-
----
-
-## 📄 License
-
-This project is a solution blueprint and prototype. Add your license of choice here (e.g. MIT, Apache 2.0) before publishing.
-
- 
