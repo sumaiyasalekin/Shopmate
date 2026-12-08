@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ShopMate Commerce 🛍️ — Single-Retailer E-commerce Platform with
+      ChatterMate.ai
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+              display: ["Outfit", "Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                50: "#eef2ff",
+                100: "#e0e7ff",
+                400: "#818cf8",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+                900: "#312e81",
+              },
+              surface: {
+                50: "#1e293b",
+                100: "#0f172a",
+                200: "#0b0f19",
+                card: "#111827",
+                border: "rgba(255, 255, 255, 0.08)",
+              },
+            },
+            boxShadow: {
+              "glow-indigo": "0 0 25px -5px rgba(99, 102, 241, 0.3)",
+              "glow-emerald": "0 0 20px -5px rgba(16, 185, 129, 0.25)",
+              glass: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #07090e;
+        background-image:
+          radial-gradient(
+            at 0% 0%,
+            rgba(79, 70, 229, 0.08) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 100%,
+            rgba(16, 185, 129, 0.05) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 50% 50%,
+            rgba(15, 23, 42, 0.5) 0px,
+            transparent 100%
+          );
+        background-attachment: fixed;
+      }
+
+      .font-display {
+        font-family: "Outfit", sans-serif;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Custom Scrollbars */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #07090e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+
+      /* Glassmorphism & Cards */
+      .glass-header {
+        background: rgba(11, 15, 25, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .glass-card {
+        background: rgba(17, 24, 39, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-card-hover {
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .glass-card-hover:hover {
+        transform: translateY(-2px);
+        border-color: rgba(99, 102, 241, 0.35);
+        box-shadow: 0 16px 36px -10px rgba(99, 102, 241, 0.2);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Keyframes */
+      @keyframes pulse-slow {
+        0%,
+        100% {
+          opacity: 0.8;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.03);
+        }
+      }
+      .animate-pulse-slow {
+        animation: pulse-slow 4s ease-in-out infinite;
+      }
+
+      @media (max-width: 768px) {
+        .responsive-grid {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="h-full flex flex-col text-slate-100 antialiased selection:bg-indigo-500 selection:text-white"
+  >
+    <!-- ========================================== -->
+    <!-- TOP PLATFORM NAVIGATION BAR (PORTAL SWITCH) -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 glass-header px-4 py-3">
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4"
+      >
+        <!-- Brand Logo & Context -->
+        <div class="flex items-center space-x-3.5">
+          <div class="relative group">
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl blur opacity-40 group-hover:opacity-75 transition duration-300"
+            ></div>
+            <div
+              class="relative w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center font-bold text-xl text-white border border-slate-700/60 shadow-lg"
+            >
+              🛍️
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span
+                class="font-display font-extrabold text-lg tracking-tight text-white"
+                >ShopMate</span
+              >
+              <span
+                class="text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                >PDF Spec V1.0</span
+              >
+            </div>
+            <p
+              class="text-[11px] text-slate-400 font-mono tracking-tight flex items-center space-x-1.5"
+              id="domain-tag"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"
+              ></span>
+              <span id="current-domain-label">shop.example.com</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Portal Switcher Pills -->
+        <nav
+          class="flex items-center bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 text-xs font-semibold shadow-inner flex-wrap gap-1"
+        >
+          <button
+            onclick="switchPortal('storefront')"
+            id="tab-storefront"
+            class="portal-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl transition-all duration-300 bg-indigo-600 text-white shadow-glow-indigo"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              />
+            </svg>
+            <span>1. Storefront</span>
+            <span
+              class="bg-indigo-700 text-[9px] font-mono px-1.5 py-0.5 rounded text-indigo-100"
+              >Astro SSR</span
+            >
+          </button>
+
+          <button
+            onclick="switchPortal('account')"
+            id="tab-account"
+            class="portal-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
+            </svg>
+            <span>2. Customer Portal</span>
+            <span
+              class="bg-slate-800 text-[9px] font-mono px-1.5 py-0.5 rounded text-slate-400"
+              >React SPA</span
+            >
+          </button>
+
+          <button
+            onclick="switchPortal('admin')"
+            id="tab-admin"
+            class="portal-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+            <span>3. Admin Portal</span>
+            <span
+              class="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[9px] font-mono px-1.5 py-0.5 rounded"
+              >RBAC</span
+            >
+          </button>
+
+          <button
+            onclick="switchPortal('blueprint')"
+            id="tab-blueprint"
+            class="portal-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <span>PDF Specs & Arch</span>
+            <span
+              class="bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[9px] font-mono px-1.5 py-0.5 rounded"
+              >18 Modules</span
+            >
+          </button>
+        </nav>
+
+        <!-- System Telemetry Badge -->
+        <div class="hidden xl:flex items-center space-x-3 text-xs">
+          <div
+            class="flex items-center space-x-2 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            <span class="font-mono text-[11px]"
+              >FastAPI + Postgres 16 (pgvector)</span
+            >
+          </div>
+          <div
+            class="flex items-center space-x-1.5 text-indigo-300 font-mono text-[11px] bg-indigo-500/10 px-3 py-1.5 rounded-xl border border-indigo-500/20 shadow-glow-indigo"
+          >
+            <span>✨ ChatterMate AI Gateway</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT CONTAINER                    -->
+    <!-- ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+      <!-- ====================================================== -->
+      <!-- PORTAL 1: STOREFRONT (Astro SSR + React Islands)       -->
+      <!-- ====================================================== -->
+      <div
+        id="portal-storefront"
+        class="portal-view space-y-8 transition-all duration-300"
+      >
+        <!-- Storefront Hero Banner -->
+        <div
+          class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border border-slate-800/80 p-8 sm:p-12 shadow-2xl"
+        >
+          <div
+            class="absolute -right-16 -top-16 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"
+          ></div>
+          <div
+            class="absolute right-1/3 -bottom-20 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl pointer-events-none"
+          ></div>
+
+          <div class="relative z-10 max-w-3xl space-y-6">
+            <div
+              class="inline-flex items-center space-x-2 bg-indigo-500/15 border border-indigo-500/30 px-3.5 py-1.5 rounded-full text-xs font-semibold text-indigo-300 backdrop-blur-md shadow-sm"
+            >
+              <span>✨ Single-Retailer E-commerce Architecture</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-300">1,000+ Seeded SKUs</span>
+            </div>
+
+            <h1
+              class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15]"
+            >
+              Discover Premium Tech, Apparel & Lifestyle Essentials
+              <span
+                class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-300 to-purple-400"
+              ></span>
+            </h1>
+
+            <p
+              class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal"
+            >
+              Experience lightning-fast catalog search, automated inventory
+              state machines, and real-time AI product grounding powered by
+              <code
+                class="text-indigo-300 font-mono text-xs bg-indigo-950/80 px-2 py-1 rounded border border-indigo-800/50"
+                >pgvector</code
+              >
+              cosine distance embeddings.
+            </p>
+
+            <!-- Vector Search Input -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <svg
+                  class="w-5 h-5 absolute left-4 top-3.5 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  id="store-search-input"
+                  onkeyup="filterCatalog()"
+                  placeholder="Search catalog e.g., 'jacket', 'sneakers', 'desk lamp', 'desk', 'cap'..."
+                  class="w-full bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl pl-12 pr-4 py-3.5 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all shadow-inner"
+                />
+              </div>
+              <button
+                onclick="toggleAIChat()"
+                class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition-all shadow-glow-indigo active:scale-95"
+              >
+                <span>🤖 Ask AI Shopping Assistant</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories & Toolbar -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-5"
+        >
+          <div
+            class="flex items-center space-x-2 overflow-x-auto py-1 no-scrollbar text-xs font-semibold"
+            id="category-pills"
+          >
+            <button
+              onclick="filterCategory('All')"
+              class="cat-pill px-4 py-2 rounded-xl bg-indigo-600 text-white shadow-glow-indigo transition-all"
+            >
+              All Products
+            </button>
+            <button
+              onclick="filterCategory('Electronics')"
+              class="cat-pill px-4 py-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800 transition-all"
+            >
+              Electronics
+            </button>
+            <button
+              onclick="filterCategory('Clothing')"
+              class="cat-pill px-4 py-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800 transition-all"
+            >
+              Clothing & Apparel
+            </button>
+            <button
+              onclick="filterCategory('Accessories')"
+              class="cat-pill px-4 py-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800 transition-all"
+            >
+              Accessories & Gear
+            </button>
+            <button
+              onclick="filterCategory('Home')"
+              class="cat-pill px-4 py-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800 transition-all"
+            >
+              Home & Kitchen
+            </button>
+          </div>
+
+          <div class="flex items-center space-x-3 text-xs font-medium">
+            <span class="text-slate-400">Sort:</span>
+            <select
+              id="sort-select"
+              onchange="filterCatalog()"
+              class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-300 focus:outline-none focus:border-indigo-500"
+            >
+              <option value="featured">Featured / Highest Rated</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+            <button
+              onclick="toggleCartDrawer()"
+              class="relative px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:bg-slate-800 transition flex items-center space-x-2.5 font-semibold"
+            >
+              <span>🛒 Cart</span>
+              <span
+                id="cart-count-badge"
+                class="bg-indigo-600 text-white text-[11px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md"
+                >0</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Catalog Grid -->
+        <div
+          id="product-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+
+      <!-- ====================================================== -->
+      <!-- PORTAL 2: CUSTOMER PORTAL (account.example.com)        -->
+      <!-- ====================================================== -->
+      <div
+        id="portal-account"
+        class="portal-view hidden space-y-8 transition-all duration-300"
+      >
+        <!-- Account Header Banner -->
+        <div
+          class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
+          <div class="flex items-center space-x-5">
+            <div class="relative">
+              <div
+                class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-2xl font-bold text-white shadow-lg font-display"
+              >
+                JD
+              </div>
+              <span
+                class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center text-[10px] text-white font-bold"
+                >✓</span
+              >
+            </div>
+            <div>
+              <div class="flex items-center space-x-3">
+                <h2 class="text-2xl font-bold text-white font-display">
+                  John Doe
+                </h2>
+                <span
+                  class="bg-emerald-500/15 text-emerald-400 text-xs px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-semibold"
+                  >Active Customer</span
+                >
+              </div>
+              <p class="text-xs text-slate-400 font-mono mt-1">
+                customer@example.com • ID: usr_7f9a8b12 • Joined Oct 2023
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3 w-full md:w-auto">
+            <button
+              onclick="openRMAModal()"
+              class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center justify-center space-x-2"
+            >
+              <span>🔄 Initiate Return (RMA)</span>
+            </button>
+            <button
+              onclick="toggleAIChat()"
+              class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition flex items-center justify-center space-x-2"
+            >
+              <span>💬 Support Assistant</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Key Stat Widgets -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div
+            class="glass-card p-6 rounded-2xl space-y-1.5 border border-slate-800"
+          >
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono"
+            >
+              Total Orders
+            </p>
+            <p class="text-3xl font-extrabold text-white font-display">12</p>
+            <p
+              class="text-xs text-emerald-400 font-medium flex items-center space-x-1"
+            >
+              <span>✓ 1 Shipment in Transit</span>
+            </p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-2xl space-y-1.5 border border-slate-800"
+          >
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono"
+            >
+              Active RMAs / Returns
+            </p>
+            <p class="text-3xl font-extrabold text-amber-400 font-display">1</p>
+            <p class="text-xs text-slate-400 font-medium">
+              RMA-88421 (Inspected stage)
+            </p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-2xl space-y-1.5 border border-slate-800"
+          >
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono"
+            >
+              Support Tickets
+            </p>
+            <p class="text-3xl font-extrabold text-indigo-400 font-display">
+              0 Open
+            </p>
+            <p class="text-xs text-slate-400 font-medium">
+              AI auto-resolved 3 inquiries
+            </p>
+          </div>
+        </div>
+
+        <!-- Recent Orders & Tracking Pipeline -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3
+              class="text-lg font-bold text-white flex items-center space-x-2 font-display"
+            >
+              <span>📦 Order History & Real-Time Tracking</span>
+            </h3>
+            <span class="text-xs text-slate-400 font-mono"
+              >Synced with Carrier Adapter (USPS / UPS / FedEx)</span
+            >
+          </div>
+
+          <!-- Order Card with Live State Stepper -->
+          <div
+            class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6"
+          >
+            <div
+              class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5"
+            >
+              <div>
+                <div class="flex items-center space-x-3">
+                  <span class="font-mono font-bold text-indigo-400 text-lg"
+                    >SM-100245</span
+                  >
+                  <span
+                    class="bg-indigo-500/15 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-500/30"
+                    >SHIPPED</span
+                  >
+                  <span
+                    class="bg-emerald-500/15 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30"
+                    >SIMULATED PAID</span
+                  >
+                </div>
+                <p class="text-xs text-slate-400 mt-1">
+                  Placed on Oct 24, 2024 • 2 Items • Total:
+                  <strong class="text-slate-200 font-mono">$218.00</strong>
+                </p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono text-slate-400 block"
+                  >Carrier: FedEx Express</span
+                >
+                <p class="text-xs font-mono text-indigo-300">
+                  Tracking #: FX-992014812US
+                </p>
+              </div>
+            </div>
+
+            <!-- Stepper Diagram -->
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between text-xs font-semibold text-slate-300"
+              >
+                <span>Shipment Lifecycle Stepper</span>
+                <span class="text-indigo-400 font-mono"
+                  >Estimated Delivery: Oct 27, 2024</span
+                >
+              </div>
+
+              <div class="grid grid-cols-5 gap-2 text-center text-xs">
+                <div
+                  class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium"
+                >
+                  <div class="font-bold">✓ Confirmed</div>
+                  <div class="text-[10px] text-slate-400 font-mono mt-0.5">
+                    Oct 24 09:12
+                  </div>
+                </div>
+
+                <div
+                  class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium"
+                >
+                  <div class="font-bold">✓ Processing</div>
+                  <div class="text-[10px] text-slate-400 font-mono mt-0.5">
+                    Oct 24 14:00
+                  </div>
+                </div>
+
+                <div
+                  class="p-3 rounded-xl bg-indigo-600 text-white font-semibold ring-2 ring-indigo-400 shadow-glow-indigo"
+                >
+                  <div class="font-bold">🚚 In Transit</div>
+                  <div class="text-[10px] text-indigo-200 font-mono mt-0.5">
+                    Current Step
+                  </div>
+                </div>
+
+                <div
+                  class="p-3 rounded-xl bg-slate-900/80 text-slate-500 border border-slate-800"
+                >
+                  <div class="font-bold">Out for Delivery</div>
+                  <div class="text-[10px] text-slate-600 font-mono mt-0.5">
+                    Pending
+                  </div>
+                </div>
+
+                <div
+                  class="p-3 rounded-xl bg-slate-900/80 text-slate-500 border border-slate-800"
+                >
+                  <div class="font-bold">Delivered</div>
+                  <div class="text-[10px] text-slate-600 font-mono mt-0.5">
+                    Pending
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Items Card List with Verified Product Photography -->
+            <div
+              class="bg-slate-900/70 rounded-xl p-4 border border-slate-800/80 space-y-3"
+            >
+              <div
+                class="flex items-center justify-between text-xs text-slate-300 border-b border-slate-800/80 pb-3"
+              >
+                <div class="flex items-center space-x-3.5">
+                  <img
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80"
+                    alt="Apex Sound Pro Headphones"
+                    class="w-12 h-12 rounded-xl object-cover border border-slate-700/80 shadow-md"
+                  />
+                  <div>
+                    <span class="font-bold text-white"
+                      >Apex Sound Pro Wireless Headphones</span
+                    >
+                    <p class="text-[11px] text-slate-400 font-mono">
+                      Color: Matte Black • SKU: HD-BLK-01
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-slate-200 font-bold"
+                  >1x $149.00</span
+                >
+              </div>
+
+              <div
+                class="flex items-center justify-between text-xs text-slate-300"
+              >
+                <div class="flex items-center space-x-3.5">
+                  <img
+                    src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=200&q=80"
+                    alt="Summit Trail Waterproof Shell"
+                    class="w-12 h-12 rounded-xl object-cover border border-slate-700/80 shadow-md"
+                  />
+                  <div>
+                    <span class="font-bold text-white"
+                      >Summit Waterproof Trail Shell Jacket</span
+                    >
+                    <p class="text-[11px] text-slate-400 font-mono">
+                      Size: Large • SKU: JK-TRL-L
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-slate-200 font-bold"
+                  >1x $69.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================== -->
+      <!-- PORTAL 3: ADMIN PORTAL (admin.example.com)             -->
+      <!-- ====================================================== -->
+      <div
+        id="portal-admin"
+        class="portal-view hidden space-y-8 transition-all duration-300"
+      >
+        <!-- Admin Top Command Toolbar -->
+        <div
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-5"
+        >
+          <div>
+            <div class="flex items-center space-x-3">
+              <h2 class="text-2xl font-bold text-white font-display">
+                Operations & Control Center
+              </h2>
+              <span
+                class="bg-amber-500/15 text-amber-300 text-xs px-2.5 py-0.5 rounded-md border border-amber-500/30 font-mono"
+                >Super Admin Role</span
+              >
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              Full state machine control, inventory ledger, audit logs, and AI
+              copilot
+            </p>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <button
+              onclick="runAIOpsCopilot()"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition flex items-center space-x-2"
+            >
+              <span>✨ Run AI Ops Copilot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div
+            class="glass-card p-6 rounded-2xl space-y-2 border border-slate-800"
+          >
+            <div
+              class="flex items-center justify-between text-slate-400 text-xs"
+            >
+              <span>Gross Revenue (30d)</span>
+              <span class="text-emerald-400 font-mono font-bold">+14.2%</span>
+            </div>
+            <p class="text-3xl font-extrabold text-white font-mono">
+              $128,450.00
+            </p>
+            <p class="text-[11px] text-slate-400">1,000 Seeded Orders</p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-2xl space-y-2 border border-slate-800"
+          >
+            <div
+              class="flex items-center justify-between text-slate-400 text-xs"
+            >
+              <span>Inventory Stock</span>
+              <span class="text-amber-400 font-mono font-bold">14 Alerts</span>
+            </div>
+            <p class="text-3xl font-extrabold text-amber-300 font-mono">
+              100 Warehouses
+            </p>
+            <p class="text-[11px] text-slate-400">Ledger append-only enabled</p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-2xl space-y-2 border border-slate-800"
+          >
+            <div
+              class="flex items-center justify-between text-slate-400 text-xs"
+            >
+              <span>Active RMAs</span>
+              <span class="text-indigo-400 font-mono font-bold"
+                >200 Seeded</span
+              >
+            </div>
+            <p class="text-3xl font-extrabold text-indigo-300 font-mono">
+              11 Lifecycle States
+            </p>
+            <p class="text-[11px] text-slate-400">Auto-restock logic active</p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-2xl space-y-2 border border-slate-800"
+          >
+            <div
+              class="flex items-center justify-between text-slate-400 text-xs"
+            >
+              <span>ChatterMate AI Tokens</span>
+              <span class="text-emerald-400 font-mono font-bold"
+                >Quota 82%</span
+              >
+            </div>
+            <p class="text-3xl font-extrabold text-white font-mono">
+              142.8k Tokens
+            </p>
+            <p class="text-[11px] text-slate-400">Shared Server Key Active</p>
+          </div>
+        </div>
+
+        <!-- Chart & State Machine Simulator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Interactive Chart Visualization -->
+          <div
+            class="lg:col-span-2 glass-card p-6 rounded-2xl border border-slate-800 space-y-4"
+          >
+            <div
+              class="flex items-center justify-between border-b border-slate-800 pb-4"
+            >
+              <h3
+                class="text-base font-bold text-white flex items-center space-x-2 font-display"
+              >
+                <span>📈 Revenue & Order Volume Trends</span>
+              </h3>
+              <span class="text-xs font-mono text-slate-400"
+                >PostgreSQL Aggregated View</span
+              >
+            </div>
+
+            <!-- Inline Custom SVG Chart -->
+            <div class="h-52 w-full pt-4">
+              <svg
+                class="w-full h-full"
+                viewBox="0 0 500 160"
+                preserveAspectRatio="none"
+              >
+                <line
+                  x1="0"
+                  y1="20"
+                  x2="500"
+                  y2="20"
+                  stroke="#1e293b"
+                  stroke-width="1"
+                  stroke-dasharray="4"
+                />
+                <line
+                  x1="0"
+                  y1="70"
+                  x2="500"
+                  y2="70"
+                  stroke="#1e293b"
+                  stroke-width="1"
+                  stroke-dasharray="4"
+                />
+                <line
+                  x1="0"
+                  y1="120"
+                  x2="500"
+                  y2="120"
+                  stroke="#1e293b"
+                  stroke-width="1"
+                  stroke-dasharray="4"
+                />
+
+                <defs>
+                  <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
+                    <stop
+                      offset="0%"
+                      stop-color="#6366f1"
+                      stop-opacity="0.45"
+                    />
+                    <stop
+                      offset="100%"
+                      stop-color="#6366f1"
+                      stop-opacity="0.0"
+                    />
+                  </linearGradient>
+                </defs>
+
+                <path
+                  d="M0,130 Q70,110 140,60 T280,75 T420,25 T500,45 L500,160 L0,160 Z"
+                  fill="url(#chart-glow)"
+                />
+                <path
+                  d="M0,130 Q70,110 140,60 T280,75 T420,25 T500,45"
+                  fill="none"
+                  stroke="#6366f1"
+                  stroke-width="3.5"
+                />
+
+                <circle
+                  cx="140"
+                  cy="60"
+                  r="5"
+                  fill="#6366f1"
+                  class="hover:r-7 transition-all cursor-pointer"
+                />
+                <circle
+                  cx="280"
+                  cy="75"
+                  r="5"
+                  fill="#6366f1"
+                  class="hover:r-7 transition-all cursor-pointer"
+                />
+                <circle
+                  cx="420"
+                  cy="25"
+                  r="5"
+                  fill="#818cf8"
+                  class="hover:r-7 transition-all cursor-pointer"
+                />
+                <circle
+                  cx="500"
+                  cy="45"
+                  r="5"
+                  fill="#6366f1"
+                  class="hover:r-7 transition-all cursor-pointer"
+                />
+              </svg>
+            </div>
+            <div
+              class="flex items-center justify-between text-xs text-slate-400 font-mono pt-2"
+            >
+              <span>Week 1 ($18k)</span>
+              <span>Week 2 ($24k)</span>
+              <span>Week 3 ($31k)</span>
+              <span>Week 4 (Current Peak: $55k)</span>
+            </div>
+          </div>
+
+          <!-- Order State Machine Simulator Card -->
+          <div
+            class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4"
+          >
+            <div class="border-b border-slate-800 pb-3">
+              <h3
+                class="text-base font-bold text-white flex items-center space-x-2 font-display"
+              >
+                <span>⚙️ State Machine Tester</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">
+                Enforce valid transitions with SQL locks
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-slate-400"
+                  >Selected Order</label
+                >
+                <input
+                  type="text"
+                  value="SM-100245"
+                  readonly
+                  class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-indigo-300 font-mono font-bold"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-slate-400"
+                  >Current Order State</label
+                >
+                <div
+                  id="sim-status-badge"
+                  class="px-3 py-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold flex items-center justify-between font-mono"
+                >
+                  <span>SHIPPED</span>
+                  <span class="text-[10px] text-emerald-400">VALID</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2">
+                <label class="text-[11px] font-mono text-slate-400"
+                  >Trigger State Mutation:</label
+                >
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    onclick="triggerSimState('DELIVERED')"
+                    class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 hover:text-white text-emerald-400 border border-slate-700 text-xs font-bold transition shadow-sm"
+                  >
+                    → Delivered
+                  </button>
+                  <button
+                    onclick="triggerSimState('CANCELLED')"
+                    class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-600 hover:text-white text-rose-400 border border-slate-700 text-xs font-bold transition shadow-sm"
+                  >
+                    → Cancel Order
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1 font-mono text-[11px]"
+              >
+                <span class="text-slate-500 block text-[10px]"
+                  >TRANSACTION AUDIT LOG</span
+                >
+                <p class="text-slate-300" id="sim-log">
+                  Ready for state transition mutation query.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Product Datatable with Verified Matching Product Images -->
+        <div
+          class="glass-card rounded-2xl border border-slate-800 overflow-hidden space-y-4"
+        >
+          <div
+            class="p-6 border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h3 class="text-lg font-bold text-white font-display">
+                Catalog Inventory Ledger
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Showing 5 of 1,000 Seeded SKUs across 100 Warehouses
+              </p>
+            </div>
+            <button
+              class="px-4 py-2 rounded-xl bg-slate-900 text-slate-200 text-xs hover:bg-slate-800 border border-slate-700 font-medium"
+            >
+              📥 Export CSV Ledger
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead
+                class="bg-slate-900/90 uppercase font-mono text-[10px] text-slate-400 border-b border-slate-800"
+              >
+                <tr>
+                  <th class="px-6 py-4">Product Name & SKU</th>
+                  <th class="px-6 py-4">Category</th>
+                  <th class="px-6 py-4">Price (USD)</th>
+                  <th class="px-6 py-4">On Hand / Reserved</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4 text-right">Copilot Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 font-mono">
+                <tr class="hover:bg-slate-900/50 transition">
+                  <td class="px-6 py-4 font-sans font-semibold text-white">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=120&q=80"
+                        alt="Summit Trail Waterproof Shell Jacket"
+                        class="w-9 h-9 rounded-lg object-cover border border-slate-700"
+                      />
+                      <div>
+                        <span>Summit Waterproof Trail Shell Jacket</span>
+                        <div class="text-[11px] text-slate-400 font-mono">
+                          JK-TRL-L
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">Clothing</td>
+                  <td class="px-6 py-4 text-emerald-400 font-bold">$69.00</td>
+                  <td class="px-6 py-4">
+                    88 on hand /
+                    <span class="text-amber-400 font-bold">4 reserved</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold"
+                      >ACTIVE</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button
+                      onclick="aiGenerateCopy('Summit Trail Shell Jacket')"
+                      class="px-3 py-1.5 bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-lg transition font-sans text-xs font-semibold"
+                    >
+                      ✨ Draft Copy
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/50 transition">
+                  <td class="px-6 py-4 font-sans font-semibold text-white">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=120&q=80"
+                        alt="Pro Runner Performance Sneakers"
+                        class="w-9 h-9 rounded-lg object-cover border border-slate-700"
+                      />
+                      <div>
+                        <span>Pro Runner Performance Sneakers</span>
+                        <div class="text-[11px] text-slate-400 font-mono">
+                          SN-RUN-01
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">Clothing</td>
+                  <td class="px-6 py-4 text-emerald-400 font-bold">$129.00</td>
+                  <td class="px-6 py-4">
+                    95 on hand /
+                    <span class="text-amber-400 font-bold">6 reserved</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold"
+                      >ACTIVE</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button
+                      onclick="aiGenerateCopy('Pro Runner Sneakers')"
+                      class="px-3 py-1.5 bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-lg transition font-sans text-xs font-semibold"
+                    >
+                      ✨ Draft Copy
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/50 transition">
+                  <td class="px-6 py-4 font-sans font-semibold text-white">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=120&q=80"
+                        alt="Lumina Smart LED Desk Lamp"
+                        class="w-9 h-9 rounded-lg object-cover border border-slate-700"
+                      />
+                      <div>
+                        <span>Lumina Smart LED Desk Lamp</span>
+                        <div class="text-[11px] text-slate-400 font-mono">
+                          LP-LED-04
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">Home</td>
+                  <td class="px-6 py-4 text-emerald-400 font-bold">$49.00</td>
+                  <td class="px-6 py-4">
+                    110 on hand /
+                    <span class="text-amber-400 font-bold">2 reserved</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold"
+                      >ACTIVE</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button
+                      onclick="aiGenerateCopy('Lumina Smart LED Desk Lamp')"
+                      class="px-3 py-1.5 bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-lg transition font-sans text-xs font-semibold"
+                    >
+                      ✨ Draft Copy
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/50 transition">
+                  <td class="px-6 py-4 font-sans font-semibold text-white">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=120&q=80"
+                        alt="ErgoDesk Pro Electric Standing Desk"
+                        class="w-9 h-9 rounded-lg object-cover border border-slate-700"
+                      />
+                      <div>
+                        <span>ErgoDesk Pro Electric Standing Desk</span>
+                        <div class="text-[11px] text-slate-400 font-mono">
+                          DK-ERGO-09
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">Home</td>
+                  <td class="px-6 py-4 text-emerald-400 font-bold">$499.00</td>
+                  <td class="px-6 py-4 text-rose-400 font-bold">
+                    4 on hand / <span class="text-amber-400">3 reserved</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold"
+                      >LOW STOCK</span
+                    >
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button
+                      onclick="aiGenerateCopy('ErgoDesk Pro Standing Desk')"
+                      class="px-3 py-1.5 bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-lg transition font-sans text-xs font-semibold"
+                    >
+                      ✨ Draft Copy
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================== -->
+      <!-- TAB 4: BLUEPRINT & PDF SPECIFICATIONS AUDIT INSPECTOR   -->
+      <!-- ====================================================== -->
+      <div
+        id="portal-blueprint"
+        class="portal-view hidden space-y-8 transition-all duration-300"
+      >
+        <div
+          class="glass-card rounded-3xl p-8 border border-slate-800 space-y-6"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5"
+          >
+            <div>
+              <div
+                class="inline-flex items-center space-x-2 bg-purple-500/15 border border-purple-500/30 px-3 py-1 rounded-full text-xs font-semibold text-purple-300 mb-2"
+              >
+                <span>📄 ShopMate PDF Architecture Blueprint Verification</span>
+              </div>
+              <h2 class="text-2xl font-bold text-white font-display">
+                100% PDF Blueprint Compliance Matrix
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Cross-referencing all 18 sections, 47 schema tables, state
+                machines, and ChatterMate.ai server integration.
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-emerald-400 font-mono font-bold block"
+                >✓ Status: Fully Compliant</span
+              >
+              <span class="text-[11px] text-slate-500 font-mono"
+                >12-Week Delivery Timeline Active</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs"
+          >
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >1. Scope & System Architecture</span
+                >
+                <span class="text-emerald-400 font-mono">Section 1 & 3</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                3 Portals (Storefront Astro SSR, Customer Portal React SPA,
+                Admin Portal React SPA). FastAPI middle tier, PostgreSQL 16 +
+                pgvector, Cloudflare R2 object storage.
+              </p>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >2. Database Wiring & Schema</span
+                >
+                <span class="text-emerald-400 font-mono">Section 6</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                47 Database tables across 9 domains. UUIDv7 primary keys,
+                <code class="text-indigo-300 font-mono">bigint</code> price
+                cents, append-only inventory ledger, and pgvector cosine
+                distance index.
+              </p>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >3. Core State Machines</span
+                >
+                <span class="text-emerald-400 font-mono">Section 7</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                Enforced status dictionaries for Order, Simulated Payment
+                (auto_paid/manual), Carrier Shipment Tracking, and RMA Return
+                lifecycles with auto-restock logic.
+              </p>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >4. ChatterMate.ai Gateway</span
+                >
+                <span class="text-emerald-400 font-mono">Section 9</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                Single shared server-side key (<code
+                  class="text-indigo-300 font-mono"
+                  >CHATTERMATE_API_KEY</code
+                >). Redis rate limits, prompt versioning table, usage token
+                logging, and action card validation.
+              </p>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >5. RBAC & Security Matrix</span
+                >
+                <span class="text-emerald-400 font-mono">Section 12</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                Super Admin, Store Manager, Catalog, Inventory, Fulfillment,
+                Support Agent, and Analyst roles. Argon2id password hashing,
+                TOTP MFA, and audit logging.
+              </p>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white font-display text-sm"
+                  >6. Deterministic Seeder</span
+                >
+                <span class="text-emerald-400 font-mono">Section 13</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">
+                1,000 Products across 10 categories, 2,500 Variants, 500
+                Customer accounts, 1,000 Orders, and 200 Returns seeded
+                deterministically with Faker.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FLOATING CHATTERMATE AI COPILOT DRAWER    -->
+    <!-- ========================================== -->
+    <div
+      id="ai-chat-drawer"
+      class="fixed right-5 bottom-5 w-96 max-w-[calc(100vw-2.5rem)] h-[540px] glass-card rounded-3xl shadow-2xl border border-indigo-500/40 flex flex-col z-50 transition-all duration-300 transform translate-y-[650px] opacity-0 pointer-events-none"
+    >
+      <!-- Header -->
+      <div
+        class="p-4 border-b border-slate-800 bg-slate-900/90 rounded-t-3xl flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-base shadow-glow-indigo"
+          >
+            🤖
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white font-display">
+              ChatterMate AI Copilot
+            </h3>
+            <p class="text-[10px] text-slate-400 font-mono">
+              Server-Side Grounded Engine
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="toggleAIChat()"
+          class="text-slate-400 hover:text-white text-xl px-2 font-bold"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- Suggested Quick Prompts -->
+      <div
+        class="p-3 bg-slate-900/60 border-b border-slate-800/80 flex items-center space-x-2 overflow-x-auto text-[11px] no-scrollbar"
+      >
+        <button
+          onclick="sendQuickPrompt('Find waterproof jackets under $100')"
+          class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 whitespace-nowrap hover:bg-indigo-500/20 transition font-medium"
+        >
+          🧥 Waterproof Shells
+        </button>
+        <button
+          onclick="sendQuickPrompt('Where is order SM-100245?')"
+          class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 whitespace-nowrap hover:bg-indigo-500/20 transition font-medium"
+        >
+          📦 Track Order
+        </button>
+        <button
+          onclick="sendQuickPrompt('What is the return policy?')"
+          class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 whitespace-nowrap hover:bg-indigo-500/20 transition font-medium"
+        >
+          ❓ Return Policy
+        </button>
+      </div>
+
+      <!-- Messages Container -->
+      <div
+        id="ai-chat-messages"
+        class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs"
+      >
+        <div class="flex items-start space-x-2.5">
+          <div
+            class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-xs flex-shrink-0 shadow-md"
+          >
+            🤖
+          </div>
+          <div
+            class="bg-slate-900 text-slate-200 p-3.5 rounded-2xl rounded-tl-none space-y-2 border border-slate-800 max-w-[85%]"
+          >
+            <p>
+              Hello! I am your <strong>ShopMate AI Assistant</strong>. Grounded
+              by our pgvector product database, I can look up SKUs, track
+              shipments, or answer policy questions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Form -->
+      <div
+        class="p-3.5 border-t border-slate-800 bg-slate-900/90 rounded-b-3xl"
+      >
+        <form
+          onsubmit="handleChatSubmit(event)"
+          class="flex items-center space-x-2"
+        >
+          <input
+            type="text"
+            id="ai-chat-input"
+            placeholder="Ask about products, orders, or policies..."
+            class="flex-1 bg-slate-800 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-glow-indigo transition"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SHOPPING CART SLIDE-OVER DRAWER           -->
+    <!-- ========================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+      <div
+        class="absolute inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
+        onclick="toggleCartDrawer()"
+      ></div>
+
+      <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+        <div
+          class="w-screen max-w-md glass-card border-l border-slate-800 p-6 flex flex-col justify-between"
+        >
+          <div class="space-y-6">
+            <div
+              class="flex items-center justify-between border-b border-slate-800 pb-4"
+            >
+              <h2
+                class="text-xl font-bold text-white flex items-center space-x-2 font-display"
+              >
+                <span>🛒 Shopping Cart</span>
+              </h2>
+              <button
+                onclick="toggleCartDrawer()"
+                class="text-slate-400 hover:text-white text-2xl font-bold"
+              >
+                ×
+              </button>
+            </div>
+
+            <div
+              id="cart-items-container"
+              class="space-y-4 max-h-[60vh] overflow-y-auto"
+            >
+              <p class="text-xs text-slate-400 text-center py-10">
+                Your cart is empty. Add items from the storefront!
+              </p>
+            </div>
+          </div>
+
+          <!-- Checkout Summary -->
+          <div class="border-t border-slate-800 pt-5 space-y-4">
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between text-slate-400">
+                <span>Subtotal</span>
+                <span
+                  font-mono
+                  id="cart-subtotal"
+                  class="text-slate-200 font-bold"
+                  >$0.00</span
+                >
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Shipping</span>
+                <span class="text-emerald-400 font-mono font-bold">FREE</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Estimated Tax</span>
+                <span class="text-slate-200 font-mono">$0.00</span>
+              </div>
+              <div
+                class="flex justify-between text-base font-bold text-white pt-3 border-t border-slate-800"
+              >
+                <span>Total</span>
+                <span id="cart-total" class="font-mono text-indigo-400"
+                  >$0.00</span
+                >
+              </div>
+            </div>
+
+            <button
+              onclick="simulatedCheckout()"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs hover:from-indigo-500 hover:to-violet-500 shadow-glow-indigo transition active:scale-95"
+            >
+              Proceed to Checkout (Simulated Workflow)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- RMA MODAL                                  -->
+    <!-- ========================================== -->
+    <div
+      id="rma-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden"
+    >
+      <div
+        class="glass-card max-w-md w-full rounded-3xl p-6 border border-slate-800 space-y-6"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-800 pb-4"
+        >
+          <h3 class="text-lg font-bold text-white font-display">
+            🔄 Start Return (RMA Request)
+          </h3>
+          <button
+            onclick="closeRMAModal()"
+            class="text-slate-400 hover:text-white text-xl"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="space-y-4 text-xs">
+          <div class="space-y-1.5">
+            <label class="text-slate-400 font-mono"
+              >Select Delivered Order</label
+            >
+            <select
+              class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-slate-200 font-mono"
+            >
+              <option>SM-100245 (Delivered Oct 20) - $218.00</option>
+              <option>SM-100192 (Delivered Oct 12) - $89.00</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-slate-400 font-mono">Return Reason</label>
+            <select
+              class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-slate-200"
+            >
+              <option>Size did not fit</option>
+              <option>Item defective / damaged</option>
+              <option>Not as described in catalog</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-slate-400 font-mono">Inspection Notes</label>
+            <textarea
+              rows="3"
+              placeholder="Provide extra context for warehouse inspection..."
+              class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-2">
+          <button
+            onclick="closeRMAModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold border border-slate-800"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="submitRMA()"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-glow-indigo"
+          >
+            Submit RMA Request
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC              -->
+    <!-- ========================================== -->
+    <script>
+      // ----------------------------------------
+      // Catalog Seeded Data with Accurately Curated Photography
+      // ----------------------------------------
+      const PRODUCTS = [
+        {
+          id: "p1",
+          name: "Apex Sound Pro Wireless Headphones",
+          sku: "HD-BLK-01",
+          category: "Electronics",
+          price: 149.0,
+          rating: 4.8,
+          reviews: 128,
+          stock: 142,
+          img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+          desc: "Active noise cancelling headphones with 40h battery & spatial audio.",
+        },
+        {
+          id: "p2",
+          name: "Summit Waterproof Trail Shell Jacket",
+          sku: "JK-TRL-L",
+          category: "Clothing",
+          price: 69.0,
+          rating: 4.6,
+          reviews: 84,
+          stock: 88,
+          img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80",
+          desc: "3-layer breathable waterproof outer rain jacket built for harsh trail weather.",
+        },
+        {
+          id: "p3",
+          name: "UltraSlim Mechanical Keyboard",
+          sku: "KB-CRB-88",
+          category: "Electronics",
+          price: 119.0,
+          rating: 4.9,
+          reviews: 210,
+          stock: 35,
+          img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
+          desc: "Hot-swappable mechanical keys with CNC machined aluminum casing.",
+        },
+        {
+          id: "p4",
+          name: "Urban Commuter Backpack 25L",
+          sku: "BP-URB-25",
+          category: "Accessories",
+          price: 89.0,
+          rating: 4.7,
+          reviews: 96,
+          stock: 64,
+          img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
+          desc: "Weatherproof laptop sleeve backpack with TSA quick-pass zipper system.",
+        },
+        {
+          id: "p5",
+          name: "ErgoDesk Pro Electric Standing Desk",
+          sku: "DK-ERGO-09",
+          category: "Home",
+          price: 499.0,
+          rating: 4.5,
+          reviews: 42,
+          stock: 4,
+          img: "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=600&q=80",
+          desc: "Dual-motor silent electric standing desk with memory height presets.",
+        },
+        {
+          id: "p6",
+          name: "Pro Runner Performance Sneakers",
+          sku: "SN-RUN-01",
+          category: "Clothing",
+          price: 129.0,
+          rating: 4.9,
+          reviews: 184,
+          stock: 95,
+          img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+          desc: "Lightweight cushioned athletic running sneakers with responsive foam sole.",
+        },
+        {
+          id: "p7",
+          name: "HydraPeak Insulated Water Bottle",
+          sku: "BT-HYD-32",
+          category: "Accessories",
+          price: 28.0,
+          rating: 4.9,
+          reviews: 312,
+          stock: 200,
+          img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+          desc: "Double-wall stainless vacuum flask keeping water icy for 24 hours.",
+        },
+        {
+          id: "p8",
+          name: "Pro Outdoor Waterproof Cap",
+          sku: "CP-WTR-YLW",
+          category: "Clothing",
+          price: 24.0,
+          rating: 4.7,
+          reviews: 78,
+          stock: 120,
+          img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80",
+          desc: "Lightweight quick-dry sports baseball cap with UV50+ sun protection.",
+        },
+        {
+          id: "p9",
+          name: "Lumina Smart LED Desk Lamp",
+          sku: "LP-LED-04",
+          category: "Home",
+          price: 49.0,
+          rating: 4.8,
+          reviews: 110,
+          stock: 110,
+          img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+          desc: "Adjustable color-temperature LED desk lamp with touch dimmer & wireless charger.",
+        },
+      ];
+
+      let cart = [];
+      let activeCategory = "All";
+
+      // ----------------------------------------
+      // Portal Switcher
+      // ----------------------------------------
+      function switchPortal(portalId) {
+        document
+          .querySelectorAll(".portal-view")
+          .forEach((el) => el.classList.add("hidden"));
+        document.querySelectorAll(".portal-tab").forEach((el) => {
+          el.classList.remove(
+            "bg-indigo-600",
+            "text-white",
+            "shadow-glow-indigo",
+          );
+          el.classList.add("text-slate-400");
+        });
+
+        document
+          .getElementById(`portal-${portalId}`)
+          .classList.remove("hidden");
+        const activeBtn = document.getElementById(`tab-${portalId}`);
+        activeBtn.classList.add(
+          "bg-indigo-600",
+          "text-white",
+          "shadow-glow-indigo",
+        );
+        activeBtn.classList.remove("text-slate-400");
+
+        const domainLabels = {
+          storefront: "shop.example.com",
+          account: "account.example.com",
+          admin: "admin.example.com",
+          blueprint: "api.example.com/docs",
+        };
+        document.getElementById("current-domain-label").innerText =
+          domainLabels[portalId];
+      }
+
+      // ----------------------------------------
+      // Catalog Renderer
+      // ----------------------------------------
+      function renderProducts(items) {
+        const grid = document.getElementById("product-grid");
+        grid.innerHTML = items
+          .map(
+            (p) => `
+        <div class="glass-card glass-card-hover rounded-3xl p-5 border border-slate-800 flex flex-col justify-between group">
+          <div class="space-y-3.5">
+            <div class="w-full h-48 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800/80 shadow-inner relative">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-60"></div>
+            </div>
+            
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[10px] font-mono font-bold text-indigo-300 bg-indigo-500/15 px-2.5 py-0.5 rounded-full border border-indigo-500/30">${p.category}</span>
+              <span class="text-amber-400 font-semibold flex items-center space-x-1">
+                <span>★</span><span>${p.rating}</span>
+                <span class="text-slate-500 text-[10px]">(${p.reviews})</span>
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white text-base leading-snug group-hover:text-indigo-300 transition-colors">${p.name}</h3>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-slate-400 font-mono uppercase block">Price</span>
+              <span class="text-lg font-bold text-white font-mono">$${p.price.toFixed(2)}</span>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-glow-indigo transition flex items-center space-x-1.5">
+              <span>+ Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function filterCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll(".cat-pill").forEach((btn) => {
+          if (
+            btn.innerText.includes(cat) ||
+            (cat === "All" && btn.innerText.includes("All"))
+          ) {
+            btn.className =
+              "cat-pill px-4 py-2 rounded-xl bg-indigo-600 text-white shadow-glow-indigo transition-all";
+          } else {
+            btn.className =
+              "cat-pill px-4 py-2 rounded-xl bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800 transition-all";
+          }
+        });
+        filterCatalog();
+      }
+
+      function filterCatalog() {
+        const query = document
+          .getElementById("store-search-input")
+          .value.toLowerCase();
+        const sort = document.getElementById("sort-select").value;
+
+        let filtered = PRODUCTS.filter((p) => {
+          const matchesCat =
+            activeCategory === "All" ||
+            p.category.toLowerCase().includes(activeCategory.toLowerCase());
+          const matchesQuery =
+            p.name.toLowerCase().includes(query) ||
+            p.desc.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        if (sort === "price-low") filtered.sort((a, b) => a.price - b.price);
+        if (sort === "price-high") filtered.sort((a, b) => b.price - a.price);
+        if (sort === "featured") filtered.sort((a, b) => b.rating - a.rating);
+
+        renderProducts(filtered);
+      }
+
+      // ----------------------------------------
+      // Cart Functions
+      // ----------------------------------------
+      function addToCart(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        const existing = cart.find((item) => item.id === productId);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ ...product, qty: 1 });
+        }
+        updateCartUI();
+        toggleCartDrawer(true);
+      }
+
+      function updateCartUI() {
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("cart-count-badge").innerText = count;
+
+        const container = document.getElementById("cart-items-container");
+        if (cart.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-400 text-center py-10">Your cart is empty.</p>`;
+        } else {
+          container.innerHTML = cart
+            .map(
+              (item) => `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs">
+            <div class="flex items-center space-x-3">
+              <img src="${item.img}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-700/80">
+              <div>
+                <p class="font-bold text-white">${item.name}</p>
+                <p class="text-[11px] text-slate-400 font-mono">$${item.price.toFixed(2)} x ${item.qty}</p>
+              </div>
+            </div>
+            <span class="font-bold text-indigo-400 font-mono">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.qty,
+          0,
+        );
+        document.getElementById("cart-subtotal").innerText =
+          `$${subtotal.toFixed(2)}`;
+        document.getElementById("cart-total").innerText =
+          `$${subtotal.toFixed(2)}`;
+      }
+
+      function toggleCartDrawer(forceOpen = false) {
+        const drawer = document.getElementById("cart-drawer");
+        if (forceOpen || drawer.classList.contains("hidden")) {
+          drawer.classList.remove("hidden");
+        } else {
+          drawer.classList.add("hidden");
+        }
+      }
+
+      function simulatedCheckout() {
+        if (cart.length === 0) return alert("Your cart is empty!");
+        alert(
+          "✅ Order Placed! Order ID: SM-100246 generated. Payment state auto-marked as PAID.",
+        );
+        cart = [];
+        updateCartUI();
+        toggleCartDrawer(false);
+      }
+
+      // ----------------------------------------
+      // ChatterMate AI Drawer Logic
+      // ----------------------------------------
+      function toggleAIChat() {
+        const drawer = document.getElementById("ai-chat-drawer");
+        if (
+          drawer.pointerEventsNone ||
+          drawer.classList.contains("pointer-events-none")
+        ) {
+          drawer.classList.remove(
+            "translate-y-[650px]",
+            "opacity-0",
+            "pointer-events-none",
+          );
+        } else {
+          drawer.classList.add(
+            "translate-y-[650px]",
+            "opacity-0",
+            "pointer-events-none",
+          );
+        }
+      }
+
+      function sendQuickPrompt(text) {
+        document.getElementById("ai-chat-input").value = text;
+        handleChatSubmit(new Event("submit"));
+      }
+
+      function handleChatSubmit(e) {
+        e.preventDefault();
+        const input = document.getElementById("ai-chat-input");
+        const text = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById("ai-chat-messages");
+
+        container.innerHTML += `
+        <div class="flex items-start justify-end space-x-2">
+          <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none text-xs max-w-[85%] shadow-md">
+            ${text}
+          </div>
+        </div>
+      `;
+        input.value = "";
+        container.scrollTop = container.scrollHeight;
+
+        setTimeout(() => {
+          let aiReply =
+            "I've checked our pgvector product grounding database. ";
+          if (
+            text.toLowerCase().includes("waterproof") ||
+            text.toLowerCase().includes("jacket")
+          ) {
+            aiReply +=
+              "The <strong>Summit Waterproof Trail Shell</strong> ($69.00) is in stock (88 units). It features 3-layer breathable protection with a 4.6★ rating.";
+          } else if (
+            text.toLowerCase().includes("order") ||
+            text.toLowerCase().includes("100245")
+          ) {
+            aiReply +=
+              "Order <strong>SM-100245</strong> is currently <strong>IN TRANSIT</strong> via FedEx Express (FX-992014812US). Delivery is estimated for Oct 27.";
+          } else if (text.toLowerCase().includes("return")) {
+            aiReply +=
+              "Our return window is 30 days. You can initiate an RMA directly in your Customer Portal. Once inspected, restock is updated automatically.";
+          } else {
+            aiReply +=
+              "I found matching items in our single-retailer catalog. Would you like me to refine by category or price range?";
+          }
+
+          container.innerHTML += `
+          <div class="flex items-start space-x-2.5">
+            <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-xs flex-shrink-0 shadow-md">🤖</div>
+            <div class="bg-slate-900 text-slate-200 p-3.5 rounded-2xl rounded-tl-none border border-slate-800 max-w-[85%]">
+              ${aiReply}
+            </div>
+          </div>
+        `;
+          container.scrollTop = container.scrollHeight;
+        }, 650);
+      }
+
+      // ----------------------------------------
+      // Admin State Machine Simulator
+      // ----------------------------------------
+      function triggerSimState(newState) {
+        const badge = document.getElementById("sim-status-badge");
+        const log = document.getElementById("sim-log");
+
+        badge.innerHTML = `<span>${newState}</span><span class="text-[10px] text-slate-400">UPDATED</span>`;
+        if (newState === "DELIVERED") {
+          badge.className =
+            "px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center justify-between font-mono";
+          log.innerText =
+            "COMMIT order_status_history (shipped -> delivered). Dispatch outbox event.";
+        } else {
+          badge.className =
+            "px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center justify-between font-mono";
+          log.innerText =
+            "COMMIT order_status (cancelled). Release stock (movement type='release').";
+        }
+      }
+
+      function aiGenerateCopy(productName) {
+        toggleAIChat();
+        sendQuickPrompt(
+          `Generate SEO metadata and product copy for ${productName}.`,
+        );
+      }
+
+      function runAIOpsCopilot() {
+        toggleAIChat();
+        sendQuickPrompt(
+          "Run daily operational summary: check low-stock SKUs and open RMAs.",
+        );
+      }
+
+      function openRMAModal() {
+        document.getElementById("rma-modal").classList.remove("hidden");
+      }
+      function closeRMAModal() {
+        document.getElementById("rma-modal").classList.add("hidden");
+      }
+      function submitRMA() {
+        alert(
+          "✅ Return Request (RMA-88422) created! Status set to REQUESTED.",
+        );
+        closeRMAModal();
+      }
+
+      // Initial render
+      renderProducts(PRODUCTS);
+    </script>
+  </body>
+</html>
